@@ -1,0 +1,132 @@
+/* ==========================================================
+   Ouvidos Surdos do Ruba v2 - tema escuro
+   1. Tokens  2. Base  3. Cabeçalho  4. Painéis  5. Controles
+   6. A/B  7. Quiz  8. Gráfico  9. Responsivo
+   ========================================================== */
+
+/* 1. Tokens */
+:root {
+  color-scheme: dark;
+  --bg: #0f1114;
+  --surface: #171a1f;
+  --raised: #1f242a;
+  --line: #2a2f36;
+  --text: #e9e7e2;
+  --muted: #9097a0;
+  --a: #7fb3d5;      /* Original */
+  --b: #ffb454;      /* Colorido */
+  --ok: #7ad39a;
+  --bad: #ff7b72;
+  --focus: #ffffff;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gap: 1.25rem;
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.55 var(--sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0 0 .6rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+h2 { font-size: 1.25rem; }
+p { margin: 0 0 .8rem; max-width: 68ch; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--text); color: var(--bg); padding: .5rem 1rem; z-index: 20; }
+.skip:focus { left: 0; }
+
+/* 3. Cabeçalho */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(15, 17, 20, .94); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+.top-inner { max-width: 56rem; margin: 0 auto; padding: .7rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; justify-content: space-between; }
+.brand { margin: 0; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
+.ver { color: var(--b); font-family: var(--sans); font-size: .8rem; font-weight: 600; margin-left: .25rem; }
+.menu { display: flex; flex-wrap: wrap; gap: .25rem; }
+.menu a { color: var(--muted); text-decoration: none; padding: .35rem .7rem; border-radius: 6px; font-size: .95rem; }
+.menu a:hover { color: var(--text); background: var(--raised); }
+.menu a[aria-current="page"] { color: var(--bg); background: var(--text); font-weight: 600; }
+
+/* 4. Painéis (seções separadas por filetes, sem cartões) */
+main { flex: 1; width: 100%; max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; outline: none; }
+.panel { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.panel:first-child { border-top: 0; padding-top: .5rem; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.stub { padding: 2rem 0; }
+.foot { border-top: 1px solid var(--line); padding: 1rem; text-align: center; color: var(--muted); font-size: .85rem; }
+.foot p { margin: 0 auto; }
+
+/* 5. Controles */
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: .75rem; }
+label { color: var(--muted); font-size: .9rem; }
+select, input[type="file"] {
+  background: var(--raised); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: .5rem .7rem; font: inherit; max-width: 100%;
+}
+input[type="file"]::file-selector-button {
+  background: var(--line); color: var(--text); border: 0; border-radius: 4px; padding: .3rem .7rem; margin-right: .7rem; cursor: pointer; font: inherit;
+}
+.btn {
+  background: var(--raised); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+  padding: .6rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.btn:hover:not(:disabled) { background: #2a3038; border-color: #3a414a; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn.primary:hover:not(:disabled) { background: #fff; }
+
+/* 6. Alternância A/B (o elemento principal da tela) */
+.ab { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: .75rem; }
+.ab button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .2rem;
+  padding: 1.1rem 1.2rem; border-radius: 10px; border: 2px solid var(--line); background: var(--surface);
+  color: var(--muted); font: inherit; font-size: 1.15rem; font-weight: 600; cursor: pointer; text-align: left;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.ab button small { font-weight: 400; font-size: .8rem; }
+.ab .tag { font-family: var(--serif); font-size: 2rem; line-height: 1; }
+.ab button[data-mode="original"] .tag { color: var(--a); }
+.ab button[data-mode="colorido"] .tag { color: var(--b); }
+.ab button[data-mode="original"][aria-pressed="true"] { border-color: var(--a); color: var(--text); background: rgba(127, 179, 213, .1); }
+.ab button[data-mode="colorido"][aria-pressed="true"] { border-color: var(--b); color: var(--text); background: rgba(255, 180, 84, .1); }
+
+/* 7. Quiz */
+.options { display: grid; gap: .6rem; margin-bottom: 1rem; }
+.opt {
+  text-align: left; background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: .8rem 1rem; font: inherit; cursor: pointer;
+}
+.opt:hover:not(:disabled) { border-color: var(--muted); }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: rgba(122, 211, 154, .1); }
+.opt.wrong { border-color: var(--bad); background: rgba(255, 123, 114, .1); }
+.feedback { min-height: 1.6em; font-weight: 600; }
+.feedback.ok { color: var(--ok); }
+.feedback.bad { color: var(--bad); }
+
+/* 8. Gráfico e parâmetros */
+.plot-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .5rem; margin-bottom: 1rem; }
+#plot { display: block; width: 100%; height: 280px; }
+.params { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem 1rem; margin: 0 0 1rem; }
+.params div { border-left: 2px solid var(--b); padding-left: .6rem; }
+.params dt { color: var(--muted); font-size: .8rem; }
+.params dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.status { color: var(--muted); font-size: .9rem; min-height: 1.4em; }
+[hidden] { display: none !important; }
+
+/* 9. Responsivo */
+@media (max-width: 36rem) {
+  .ab { grid-template-columns: 1fr; }
+  #plot { height: 220px; }
+  .menu a { padding: .3rem .55rem; font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
